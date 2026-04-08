@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Library</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="navbar-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+      </svg>
+    </div>
+    <div>
+      <div class="navbar-title">Digital Library</div>
+      <div class="navbar-sub">Koleksi Buku Digital</div>
+    </div>
+  </nav>
+
+  <!-- HALAMAN UTAMA -->
+  <main class="main" id="homePage">
+    <div class="section-title">Semua Buku (10)</div>
+    <div class="grid" id="bookGrid"></div>
+  </main>
+
+  <!-- HALAMAN PDF READER -->
+  <div class="pdf-page" id="pdfPage">
+    <div class="pdf-topbar">
+      <button class="btn-back" onclick="goHome()">
+        &#8592; Kembali
+      </button>
+      <div class="pdf-topbar-info">
+        <div class="pdf-topbar-title" id="pdfPageTitle">Judul Buku</div>
+        <div class="pdf-topbar-author" id="pdfPageAuthor">Penulis</div>
+      </div>
+    </div>
+    <div class="pdf-viewer-wrap">
+      <iframe id="pdfIframe" src="" frameborder="0" class="pdf-iframe"></iframe>
+      <div class="pdf-fallback" id="pdfFallback">
+        <div class="pdf-fallback-icon">&#128196;</div>
+        <div class="pdf-fallback-title" id="pdfFallbackTitle">buku.pdf</div>
+        <p class="pdf-fallback-desc">
+          File PDF tidak dapat dimuat secara otomatis.<br>
+          Klik tombol di bawah untuk membuka di tab baru.
+        </p>
+        <a class="btn-open-pdf" id="pdfOpenLink" href="#" target="_blank">Buka PDF di Tab Baru</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

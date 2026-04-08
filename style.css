@@ -1,0 +1,311 @@
+/* ===========================
+   RESET & BASE
+=========================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #f4f6f9;
+  color: #1a1a2e;
+  min-height: 100vh;
+}
+
+/* ===========================
+   NAVBAR
+=========================== */
+.navbar {
+  background: #ffffff;
+  border-bottom: 1px solid #e0e4ef;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+
+.navbar-icon {
+  width: 36px;
+  height: 36px;
+  background: #185FA5;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.navbar-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1a1a2e;
+}
+
+.navbar-sub {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+/* ===========================
+   HALAMAN UTAMA
+=========================== */
+.main {
+  padding: 28px 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-title {
+  font-size: 17px;
+  font-weight: 600;
+  color: #1a1a2e;
+  margin-bottom: 20px;
+}
+
+/* ===========================
+   GRID BUKU
+=========================== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 20px;
+}
+
+/* ===========================
+   CARD BUKU
+=========================== */
+.card {
+  background: #ffffff;
+  border: 1px solid #e8eaf0;
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.10);
+}
+
+.card-cover {
+  height: 145px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 46px;
+  position: relative;
+}
+
+.card-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 20px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.card-body {
+  padding: 12px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.card-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1a1a2e;
+  line-height: 1.45;
+}
+
+.card-author {
+  font-size: 11px;
+  color: #6b7280;
+}
+
+.card-genre {
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 20px;
+  display: inline-block;
+  margin-top: 3px;
+  font-weight: 500;
+}
+
+/* ===========================
+   TOMBOL READ THE BOOK
+=========================== */
+.btn-read {
+  margin-top: auto;
+  background: #185FA5;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+  transition: background 0.15s, transform 0.1s;
+  margin-top: 10px;
+}
+
+.btn-read:hover {
+  background: #0C447C;
+}
+
+.btn-read:active {
+  transform: scale(0.97);
+}
+
+/* ===========================
+   HALAMAN PDF READER
+=========================== */
+.pdf-page {
+  display: none;
+  flex-direction: column;
+  min-height: 100vh;
+  background: #f4f6f9;
+}
+
+.pdf-page.active {
+  display: flex;
+}
+
+.pdf-topbar {
+  background: #ffffff;
+  border-bottom: 1px solid #e0e4ef;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+
+.btn-back {
+  background: none;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  color: #374151;
+  transition: background 0.12s;
+  flex-shrink: 0;
+}
+
+.btn-back:hover {
+  background: #f3f4f6;
+}
+
+.pdf-topbar-info {
+  flex: 1;
+}
+
+.pdf-topbar-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1a1a2e;
+}
+
+.pdf-topbar-author {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.pdf-viewer-wrap {
+  flex: 1;
+  position: relative;
+  min-height: calc(100vh - 60px);
+}
+
+.pdf-iframe {
+  width: 100%;
+  height: calc(100vh - 60px);
+  display: block;
+  background: #525659;
+}
+
+/* Fallback jika iframe tidak bisa load */
+.pdf-fallback {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 60px);
+  background: #525659;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.pdf-fallback.visible {
+  display: flex;
+}
+
+.pdf-fallback-icon {
+  font-size: 64px;
+  margin-bottom: 16px;
+}
+
+.pdf-fallback-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #f9fafb;
+  margin-bottom: 8px;
+}
+
+.pdf-fallback-desc {
+  font-size: 13px;
+  color: #d1d5db;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.btn-open-pdf {
+  background: #185FA5;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 11px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+
+.btn-open-pdf:hover {
+  background: #0C447C;
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+@media (max-width: 600px) {
+  .main {
+    padding: 20px 14px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+    gap: 14px;
+  }
+
+  .card-cover {
+    height: 120px;
+    font-size: 38px;
+  }
+}
